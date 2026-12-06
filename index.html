@@ -53,7 +53,8 @@
 
     <div class="entry-row pub-row">
       <div class="entry-thumb pub-thumb">
-        <video muted loop playsinline preload="none" poster="assets/pubs/radgb.jpg" src="assets/pubs/radgb.mp4"></video>
+        <img src="assets/pubs/radgb.jpg" alt="">
+        <video muted loop playsinline preload="none" src="assets/pubs/radgb.mp4"></video>
       </div>
       <div class="entry-info">
         <p class="entry-title">
@@ -81,7 +82,8 @@
 
     <div class="entry-row pub-row">
       <div class="entry-thumb pub-thumb">
-        <video muted loop playsinline preload="none" poster="assets/pubs/dyrad.jpg" src="assets/pubs/dyrad.mp4"></video>
+        <img src="assets/pubs/dyrad.jpg" alt="">
+        <video muted loop playsinline preload="none" src="assets/pubs/dyrad.mp4"></video>
       </div>
       <div class="entry-info">
         <p class="entry-title">
@@ -109,7 +111,8 @@
 
     <div class="entry-row pub-row">
       <div class="entry-thumb pub-thumb">
-        <video muted loop playsinline preload="none" poster="assets/pubs/videomdm-thumb.png" src="assets/pubs/videomdm.mp4"></video>
+        <img src="assets/pubs/videomdm.jpg" alt="">
+        <video muted loop playsinline preload="none" src="assets/pubs/videomdm.mp4"></video>
       </div>
       <div class="entry-info">
         <p class="entry-title">
@@ -144,14 +147,15 @@
 </div>
 
 <script>
-  // Publication clips: play on hover (desktop); autoplay on touch screens.
+  // Publication clips: fade in and play on hover (desktop); autoplay on touch screens.
   var touch = window.matchMedia('(hover: none)').matches;
   document.querySelectorAll('.pub-row').forEach(function(row) {
-    var v = row.querySelector('video');
+    var v = row.querySelector('.pub-thumb video');
     if (!v) return;
-    if (touch) { v.autoplay = true; v.preload = 'auto'; v.play().catch(function(){}); return; }
-    row.addEventListener('mouseenter', function() { v.play().catch(function(){}); });
-    row.addEventListener('mouseleave', function() { v.pause(); v.currentTime = 0; });
+    var thumb = v.parentNode;
+    if (touch) { v.preload = 'auto'; v.autoplay = true; thumb.classList.add('playing'); v.play().catch(function(){}); return; }
+    row.addEventListener('mouseenter', function() { thumb.classList.add('playing'); v.play().catch(function(){}); });
+    row.addEventListener('mouseleave', function() { thumb.classList.remove('playing'); v.pause(); v.currentTime = 0; });
   });
 </script>
 
